@@ -4,17 +4,17 @@
 # ============================================================
 /*
 
-# Allow ONLY this .gitignore, feeder/ (P1 code only), and transformer/ (P4 code only)
+# Allow ONLY this .gitignore, feeder - PS1/ (P1 code only), and transformer - PS4/ (P4 code only)
 !/.gitignore
-!/feeder/
-!/transformer/
+!/feeder - PS1/
+!/transformer - PS4/
 
 # Explicitly ignore all original folders, docs, submissions, and archives
 /PS 1/
 /PS 4/
 /STAGE2_SUBMISSION_READY/
 
-# Extra safety inside feeder/ and transformer/: never track data, models, docs, secrets, or caches
+# Extra safety inside feeder - PS1/ and transformer - PS4/: never track data, models, docs, secrets, or caches
 **/__pycache__/
 **/*.py[cod]
 **/.venv/
