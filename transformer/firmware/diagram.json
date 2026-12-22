@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "author": "TriageGrid (TESTBENCHERS)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds_body",
+      "top": -120,
+      "left": -140,
+      "attrs": { "temperature": "42.0", "deviceID": "010203040506" }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds_amb",
+      "top": -120,
+      "left": -40,
+      "attrs": { "temperature": "28.0", "deviceID": "010203040507" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pullup",
+      "top": -30,
+      "left": -120,
+      "attrs": { "value": "4700" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 40,
+      "left": 180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 120,
+      "left": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 160,
+      "left": -130,
+      "attrs": { "color": "blue" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "ds_body:VCC", "red", [ "h-20", "v-80" ] ],
+    [ "esp:3V3", "ds_amb:VCC", "red", [ "h-20", "v-80" ] ],
+    [ "esp:GND.1", "ds_body:GND", "black", [ "h-30", "v-60" ] ],
+    [ "esp:GND.1", "ds_amb:GND", "black", [ "h-30", "v-60" ] ],
+    [ "esp:D4", "ds_body:DQ", "green", [ "h-15", "v-40" ] ],
+    [ "esp:D4", "ds_amb:DQ", "green", [ "h-15", "v-40" ] ],
+    [ "esp:3V3", "r_pullup:1", "red", [ "h-10" ] ],
+    [ "esp:D4", "r_pullup:2", "green", [ "h-10" ] ],
+    [ "esp:D27", "r_led:1", "orange", [ "h20" ] ],
+    [ "r_led:2", "led1:A", "orange", [ "v-10" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "v20", "h-20" ] ],
+    [ "esp:D32", "btn1:1.l", "blue", [ "h-20" ] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [ "h-10" ] ]
+  ],
+  "dependencies": {}
+}

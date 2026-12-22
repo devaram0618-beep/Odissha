@@ -1,0 +1,19 @@
+# Planning assumptions for the Business Case Calculator (Sec 23.3).
+# Measured / dataset-grounded inputs: n_dts (dt_master=1,151), capture_k (0.29 from top-20% Val/Rolling eval).
+# Assumed utility inputs: annual_failure_rate, preventable_share_s, avoidable_cost_cf, inspection_cost_ci.
+defaults:
+  n_dts: 1151
+  annual_failure_rate: 0.05
+  capture_k: 0.29
+  k_fraction: 0.20
+  preventable_share_s: 0.30
+  avoidable_cost_cf: 150000.0
+  inspection_cost_ci: 1500.0
+  budgeted_inspection_bi: 150000.0
+  n_nodes: 20
+  installed_cost_per_node_cn: 3000.0
+  node_life_years: 5.0
+  dev_cost_cdev: 100000.0
+  annual_om_com: 20000.0
+  horizon_years: 5
+  discount_rate: 0.10

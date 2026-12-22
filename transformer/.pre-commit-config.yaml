@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: triagegrid-data-guard
+        name: Block masked data files, secrets, and large CSVs (REPO-T01)
+        entry: python scripts/check_data_guard.py
+        language: system
+        pass_filenames: true

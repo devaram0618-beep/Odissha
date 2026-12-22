@@ -1,0 +1,48 @@
+# ============================================================
+# STRICT CODE-ONLY WHITELIST FOR GITHUB (NDA / Data Guide §9)
+# Ignore ALL content in the root folder by default.
+# ============================================================
+/*
+
+# Allow ONLY this .gitignore, feeder/ (P1 code only), and transformer/ (P4 code only)
+!/.gitignore
+!/feeder/
+!/transformer/
+
+# Explicitly ignore all original folders, docs, submissions, and archives
+/PS 1/
+/PS 4/
+/STAGE2_SUBMISSION_READY/
+
+# Extra safety inside feeder/ and transformer/: never track data, models, docs, secrets, or caches
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/.pio/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+**/node_modules/
+**/.env
+**/data/
+**/outputs/
+**/docs/
+**/*.parquet
+**/*.csv
+**/*.xlsx
+**/*.joblib
+**/*.pkl
+**/*.pickle
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+**/*.pdf
+**/*.pptx
+**/*.md
+**/*.exe
+**/*.bin
+**/*.elf
+**/*.zip

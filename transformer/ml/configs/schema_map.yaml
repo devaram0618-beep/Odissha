@@ -1,0 +1,32 @@
+# Configurable Schema Adapter aligned with Applicant Guide.pdf (Problem 4, p. 17)
+# Released tables: dt_master, dt_peak_loading, maintenance_notifications.
+# Update exact CSV filenames/column names once data/raw/ CSVs are downloaded.
+entities:
+  dt_master:
+    file: "dt_master.csv"
+    required: ["dt_id"]
+    columns:
+      dt_id: "masked_transformer_name"
+      feeder: "feeder"
+      rating_kva: "rating"
+
+  dt_peak_loading:
+    file: "dt_peak_loading.csv"
+    required: ["dt_id", "peak_loading"]
+    columns:
+      dt_id: "masked_transformer_name"
+      peak_loading: "peak_loading"
+      date: "date"
+
+  maintenance_notifications:
+    file: "maintenance_notifications.csv"
+    required: ["notif_date", "notif_type", "work_notes", "record_dt_id"]
+    columns:
+      record_dt_id: "transformer_id"
+      notif_date: "notification_date"
+      notif_type: "type"
+      work_notes: "work_notes"
+
+# Note from Applicant Guide p. 17:
+# - dt_peak_loading is May 2026 only (drop dataset-side thermal F_EQA feature per OD-12).
+# - maintenance_notifications uses its own transformer ID; no direct FK link to dt_master.

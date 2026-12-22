@@ -1,0 +1,12 @@
+# ML Pipeline Configuration (aligned with Applicant Guide.pdf Problem 4)
+seed: 42
+horizons_months: [4]
+default_horizon_months: 4
+cutoff_freq_days: 30
+dataset_thermal_feature_enabled: false  # OD-12: May 2026 peak loading only
+tfidf:
+  word_max_features: 100
+  char_max_features: 100
+  ngram_range_word: [1, 2]
+  ngram_range_char: [3, 5]
+calibration_method: "isotonic"
